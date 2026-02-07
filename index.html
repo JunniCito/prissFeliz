@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Protocolo: JUNSOR ❤️</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            // ✅ TU PUBLIC KEY CONFIGURADA
+            emailjs.init("sGgSN7BXPbFxc6JaX"); 
+        })();
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Dancing+Script:wght@700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #ffdde1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body.hacked-mode {
+            background: #000 !important;
+            animation: none;
+        }
+
+        .heart-bg {
+            position: absolute;
+            top: -10vh;
+            color: rgba(255, 255, 255, 0.6);
+            animation: fall linear infinite;
+            z-index: 0;
+            user-select: none;
+            pointer-events: none; /* Importante para que no bloquee clicks */
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 380px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d6336c;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        p { color: #555; font-size: 0.9rem; margin-bottom: 20px; line-height: 1.4; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid #ffccd5;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.9);
+            outline: none;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+        input:focus { border-color: #ff4757; box-shadow: 0 0 5px rgba(255, 71, 87, 0.2); }
+
+        .btn {
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+            transition: 0.3s;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn:disabled { background: #ccc; cursor: not-allowed; box-shadow: none; }
+
+        .screen { display: none; opacity: 0; transition: opacity 0.5s ease; }
+        .active { display: block; opacity: 1; }
+
+        .terms-scroll {
+            height: 180px;
+            overflow-y: auto;
+            background: #fff0f3;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px dashed #ff4757;
+            text-align: left;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+        .terms-scroll strong { color: #d6336c; }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .big-red-btn {
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle, #ff4757 0%, #c0392b 100%);
+            border-radius: 50%;
+            border: 4px solid white;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7);
+            animation: pulse-danger 1.5s infinite;
+            cursor: pointer;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            user-select: none;
+            transition: transform 0.1s;
+        }
+        .big-red-btn:active { transform: scale(0.9); }
+
+        @keyframes pulse-danger {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 25px rgba(255, 71, 87, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: #eee;
+            border-radius: 10px;
+            margin-top: 15px;
+            height: 8px;
+            overflow: hidden;
+            display: none;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: #d6336c;
+            transition: width 0.1s linear;
+        }
+
+        #hack-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .glitch-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff0000;
+            text-shadow: 2px 2px #000000;
+            animation: glitch 0.5s infinite;
+            display: none;
+            margin-bottom: 20px;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .final-msg {
+            display: none;
+            color: white;
+            animation: fadeIn 2s ease-in;
+        }
+        .final-msg h2 { font-family: 'Dancing Script', cursive; color: #ff4757; font-size: 3rem; margin-bottom: 10px;}
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="glass-panel" id="main-panel">
+        
+        <div id="step-1" class="screen active">
+            <h1>Hola, Princesa 💖</h1>
+            <p>Acceso restringido. Identifícate para continuar.</p>
+            <input type="text" id="name" placeholder="Tu nombre..." autocomplete="off">
+            <input type="email" id="email" placeholder="Correo (opcional)">
+            <input type="password" placeholder="Contraseña (teamo)">
+            <button class="btn" onclick="goStep2()">Ingresar ✨</button>
+        </div>
+
+        <div id="step-2" class="screen">
+            <h1>Contrato de Amor 📜</h1>
+            <div class="terms-scroll">
+                <p><strong>CLÁUSULA 1: PROPIEDAD EXCLUSIVA</strong></p>
+                <p>Al aceptar, "La Novia" admite que sus besos pertenecen a <strong>Junni</strong> y no son transferibles.</p>
+                <br>
+                <p><strong>CLÁUSULA 2: CERO DRAMA (OPCIONAL)</strong></p>
+                <p>Se permite el drama, pero debe terminar en abrazos en menos de 10 minutos.</p>
+                <br>
+                <p><strong>CLÁUSULA 3: PROTOCOLO "JUNSOR"</strong></p>
+                <p>Una vez activado, aceptas amarme incluso cuando estoy insoportable.</p>
+                <br>
+                <p><strong>CLÁUSULA 4: SANCIONES</strong></p>
+                <p>Si intentas escapar, serás condenada a cadena perpetua de cosquillas.</p>
+                <br>
+                <p><strong>FINAL:</strong></p>
+                <p>Al hacer click, aceptas ser mi dúo dinámico de por vida. ❤️</p>
+            </div>
+
+            <div class="checkbox-wrapper">
+                <input type="checkbox" id="checkTerms" onchange="toggleBtn()">
+                <label for="checkTerms">He leído y acepto mi destino contigo 💘</label>
+            </div>
+
+            <button class="btn" id="btn-terms" onclick="goStep3()" disabled>Firmar Contrato ✒️</button>
+        </div>
+
+        <div id="step-3" class="screen">
+            <h1>⚠️ PELIGRO ⚠️</h1>
+            <p>Estás a punto de activar el <strong>Protocolo Junsor</strong>.</p>
+            <p style="font-size: 0.85rem; color: #d6336c; font-weight: bold;">
+                Solo se puede presionar a las 9AM abstencer a las consecuencias...
+            </p>
+            
+            <div class="big-red-btn" onclick="activateProtocol()">
+                ACTIVAR<br>AHORA
+            </div>
+
+            <div id="loading-box" style="display:none;">
+                <p id="loading-text" style="font-size:0.8rem; margin-bottom:5px; color: #555;">Iniciando...</p>
+                <div class="progress-container">
+                    <div class="progress-bar" id="p-bar"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="hack-screen">
+        <div id="console-text" style="text-align:left; width: 100%; max-width: 500px; font-size: 0.9rem;">
+            > INICIANDO CONEXIÓN SEGURA...<br>
+        </div>
+        
+        <div class="glitch-text" id="error-msg">
+            ⚠️ SYSTEM ERROR ⚠️<br>SOBRECARGA DE AMOR
+        </div>
+        
+        <div class="final-msg" id="final-love-msg">
+            <h2>¡Te Atrapé! 💘</h2>
+            <p>El Protocolo Junsor ha sido instalado en tu corazón correctamente.</p>
+            <br>
+            <p style="font-size: 1.1rem; border: 1px solid white; padding: 10px; display: inline-block;">
+                Te Amo Infinitamente
+            </p>
+            <br><br>
+            <small>(Ya puedes cerrar esto y venir a abrazarme)</small>
+        </div>
+    </div>
+
+    <script>
+        /* --- CONFIGURACIÓN DE CORAZONES --- */
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            for (let i = 0; i < 20; i++) {
+                let heart = document.createElement('div');
+                heart.classList.add('heart-bg');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                heart.style.opacity = Math.random();
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        /* --- NAVEGACIÓN --- */
+        let userName = "Ella"; 
+
+        function goStep2() {
+            const nameInput = document.getElementById('name').value.trim();
+            if(!nameInput) {
+                alert("¡Hey! Escribe tu nombre para saber quién eres 😠");
+                return;
+            }
+            userName = nameInput;
+            switchScreen('step-1', 'step-2');
+        }
+
+        function toggleBtn() {
+            document.getElementById('btn-terms').disabled = !document.getElementById('checkTerms').checked;
+        }
+
+        function goStep3() {
+            switchScreen('step-2', 'step-3');
+        }
+
+        function switchScreen(hideId, showId) {
+            const hideEl = document.getElementById(hideId);
+            const showEl = document.getElementById(showId);
+            
+            hideEl.classList.remove('active');
+            setTimeout(() => {
+                hideEl.style.display = 'none';
+                showEl.style.display = 'block';
+                setTimeout(() => showEl.classList.add('active'), 50);
+            }, 500);
+        }
+
+        /* --- DRAMA Y HACKEO --- */
+        function activateProtocol() {
+            if(!confirm("¿CONFIRMAS ACTIVAR EL PROTOCOLO?\n\nAdvertencia: Esto te vinculará a Junni para siempre.")) return;
+
+            // Ocultar botón, mostrar carga
+            document.querySelector('.big-red-btn').style.display = 'none';
+            document.getElementById('loading-box').style.display = 'block';
+            
+            let width = 0;
+            const bar = document.getElementById('p-bar');
+            const txt = document.getElementById('loading-text');
+
+            const interval = setInterval(() => {
+                width += Math.random() * 15;
+                if(width > 100) width = 100;
+                bar.style.width = width + '%';
+
+                if(width < 30) txt.innerText = "Conectando al servidor del destino...";
+                else if(width < 60) txt.innerText = "Hackeando tus pensamientos...";
+                else if(width < 90) txt.innerText = "Bloqueando a otros pretendientes...";
+                else txt.innerText = "FINALIZANDO INSTALACIÓN...";
+
+                if(width >= 100) {
+                    clearInterval(interval);
+                    startHackSequence();
+                }
+            }, 300);
+
+            // ENVIAR CORREO SILENCIOSO
+            sendEmail();
+        }
+
+        function startHackSequence() {
+            setTimeout(() => {
+                document.getElementById('main-panel').style.display = 'none';
+                document.body.classList.add('hacked-mode'); 
+                
+                const hackScreen = document.getElementById('hack-screen');
+                hackScreen.style.display = 'flex';
+                
+                const consoleText = document.getElementById('console-text');
+                const logs = [
+                    "> Acceso concedido: USUARIO_NOVIA",
+                    "> Descargando paquete: AMOR_ETERNO.zip",
+                    "> Configurando lealtad...",
+                    "> Borrando dudas...",
+                    "> ERROR CRÍTICO: Demasiado amor detectado..."
+                ];
+
+                let i = 0;
+                const logInterval = setInterval(() => {
+                    if(i < logs.length) {
+                        consoleText.innerHTML += logs[i] + "<br>";
+                        i++;
+                    } else {
+                        clearInterval(logInterval);
+                        triggerGlitch();
+                    }
+                }, 800);
+            }, 500);
+        }
+
+        function triggerGlitch() {
+            document.getElementById('console-text').style.display = 'none';
+            const errorMsg = document.getElementById('error-msg');
+            errorMsg.style.display = 'block';
+            
+            if(navigator.vibrate) navigator.vibrate([200, 100, 200]);
+
+            setTimeout(() => {
+                errorMsg.style.display = 'none';
+                document.getElementById('final-love-msg').style.display = 'block';
+            }, 3500);
+        }
+
+        /* --- ENVÍO DE CORREO (SILENCIOSO) --- */
+        function sendEmail() {
+            const serviceID = 'service_c7oy6sl'; 
+            const templateID = 'template_x3bg4na';
+
+            emailjs.send(serviceID, templateID, {
+                to_name: userName,
+                message: "¡Ella ha activado el Protocolo Junsor! Ve a abrazarla.",
+                time: new Date().toLocaleString()
+            }).then(() => {
+                console.log("Correo enviado con éxito (Secreto)");
+            }, (err) => {
+                console.log("Error silencioso (El show debe continuar)", err);
+            });
+        }
+    </script>
+</body>
+</html>
